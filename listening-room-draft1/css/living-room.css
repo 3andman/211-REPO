@@ -1,0 +1,80 @@
+.living-room {
+    min-height: 100vh;
+    
+    background-image: url("../assets/seated.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: relative;
+    padding: 30px;
+}
+
+/* button to start quiz */
+.start-button {
+    background-color: #fff0ce;
+    color: #3b241a;
+
+    padding: 16px 35px;
+    border: 4px solid #3b241a;
+    border-radius: 30px;
+
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+
+    box-shadow: 6px 6px 0 #e65c16;
+    transition: transform 0.2s;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+}
+
+/* button to toggle lamp */
+.lamp-button {
+background-color: #fff0ce;
+            color: #3b241a;
+        
+            padding: 16px 35px;
+            border: 4px solid #3b241a;
+            border-radius: 30px;
+        
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        
+            box-shadow: 6px 6px 0 #e65c16;
+            transition: transform 0.2s;
+}
+
+.lamp-button:hover {
+    transform: scale(1.05);
+}
+
+.start-button,
+.lamp-button {
+    position: absolute;
+    translate: -50% -50%;
+}
+
+/* turntable */
+.start-button {
+    top: 43%;
+    left: 67%;
+}
+
+/* standing lamp */
+.lamp-button {
+    top: 8%;
+    left: 90%;
+}
+
+.living-room.lamp-off {
+    background-image: url("../assets/seated-lamp-off.png");
+}
