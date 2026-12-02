@@ -1,0 +1,284 @@
+/* shared cover size for the turntable and info screens */
+:root {
+    --turntable-width: min(100vw, 177.7vh);
+    --album-cover-size: calc(var(--turntable-width) * 0.44);
+    --album-info-background: #a65c3b;
+}
+
+.album-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #a65c3b;
+}
+
+/* frame that keeps the artwork lined up with the turntable */
+.record-reveal {
+    position: relative;
+    width: var(--turntable-width);
+    aspect-ratio: 1672 / 941;
+    background: url("../assets/turntable.png") center / 100% 100% no-repeat;
+}
+
+
+/* Lift the background shadow during the last second of the sleeve slide. */
+.record-reveal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(34, 17, 9, 0.718);
+    pointer-events: none;
+    transition: opacity 1s ease 2s;
+}
+
+.record-reveal.revealed::before {
+    opacity: 0;
+}
+
+.record,
+.sleeve {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* starting size and center point of the vinyl */
+.record {
+    width: 58%;
+    translate: -49.5% -50.5%;
+    transform-origin: 49.5% 50.5%;
+    transition: width 0.8s ease-in, top 0.8s ease-in, left 0.8s ease-in;
+}
+
+.sleeve {
+    width: var(--album-cover-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    translate: -50% -50%;
+    transition: transform 3s ease;
+}
+
+.sleeve img {
+    display: block;
+    width: 100%;
+}
+
+/* slide most of the sleeve past the left edge */
+.record-reveal.revealed .sleeve {
+    transform: translateX(calc(-50vw - 50% + max(5%, 24px)));
+}
+
+.sleeve:not([inert]) {
+    pointer-events: auto;
+}
+
+.sleeve:focus-visible {
+    outline: 4px solid #fff0ce;
+    outline-offset: -4px;
+}
+
+/* smaller vinyl lined up over the platter */
+.record-reveal.landed .record {
+    width: 35.5%;
+    top: 54%;
+    left: 48.3%;
+}
+
+/* spin the vinyl after the needle button is pressed */
+.record-reveal.playing .record {
+    animation: spin-record 1.8s linear infinite;
+}
+
+@keyframes spin-record {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* cream bubbles for the album controls */
+.album-action {
+    position: fixed;
+    top: 4%;
+    left: 50%;
+    translate: -50% 0;
+
+    padding: 10px 20px;
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 3px solid #3b241a;
+    border-radius: 25px;
+    box-shadow: 4px 5px 0 #e65c16;
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.album-action::after {
+    content: "";
+    position: absolute;
+    bottom: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 17px solid #3b241a;
+}
+
+.album-action:hover:not(:disabled),
+.album-action:focus-visible {
+    background-color: #ffe0a3;
+    transform: scale(1.05);
+}
+
+/* Keep the needle bubble just above the platter. */
+#drop-needle {
+    position: absolute;
+    top: 29%;
+    left: 48.3%;
+    translate: -50% -100%;
+    white-space: nowrap;
+}
+
+/* Album information page */
+.album-info {
+    width: 100%;
+    color: #fff0ce;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.album-info img {
+    display: block;
+    width: var(--album-cover-size);
+    height: auto;
+    margin: 0 auto;
+}
+
+.album-info-title h1 {
+    margin: 0.35em 0 0;
+    font-size: clamp(2rem, 5vw, 4.25rem);
+    line-height: 1;
+}
+
+.album-info-title p {
+    margin: 0.3em 0 0;
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.album-info-page {
+    min-height: 100vh;
+    padding: 0 20px 110px;
+    background-color: var(--album-info-background);
+}
+
+.album-info-hero {
+    position: relative;
+    min-height: 100vh;
+    padding: calc((100vh - var(--album-cover-size)) / 2) 0 100px;
+}
+
+.album-info-hero .album-scroll-link {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 100%;
+    padding: 10px 20px;
+    border: 3px solid #3b241a;
+    border-radius: 25px;
+    background-color: #fff0ce;
+    color: #3b241a;
+    box-shadow: 4px 5px 0 #e65c16;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .album-info-hero {
+        padding-bottom: 145px;
+    }
+
+    .album-info-hero .album-scroll-link {
+        bottom: 82px;
+    }
+}
+
+/* big white text below the cover */
+.album-info-details {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 40px clamp(8px, 4vw, 60px) 60px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    line-height: 1.4;
+    scroll-margin-top: 24px;
+}
+
+.album-info-details h2 {
+    margin: 1em 0 0.35em;
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1.05;
+}
+
+.album-info-details h2:first-child {
+    margin-top: 0;
+}
+
+.album-info-details p,
+.album-info-details ul {
+    margin: 0 0 0.8em;
+}
+
+.album-info-link {
+    color: inherit;
+    font-weight: bold;
+}
+
+/* Reverse the reveal: raise the vinyl, then slide the sleeve back. */
+.record-reveal.returning .record {
+    transition-timing-function: ease-out;
+}
+
+.record-reveal.returning::before {
+    transition-delay: 0.8s;
+}
+
+.record-reveal.returning .sleeve {
+    transition-delay: 0.8s;
+}
+
+/* Keep album details below the full-screen turntable. */
+.album-page {
+    position: relative;
+}
+
+.album-page .album-details-jump {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+}
+
+.album-inline-info {
+    padding-top: 32px;
+}
+
+@media (max-width: 700px) {
+    .album-page .album-details-jump {
+        bottom: 82px;
+    }
+}

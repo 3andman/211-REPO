@@ -1,0 +1,33 @@
+/* keep padding and borders inside the set width */
+* {
+    box-sizing: border-box;
+}
+
+/* remove the default space around the page */
+body {
+    margin: 0;
+}
+
+
+/* global back button */
+.back-button {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+
+    padding: 10px 20px;
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 3px solid #3b241a;
+    border-radius: 30px;
+    box-shadow: 4px 4px 0 #e65c16;
+
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    background-color: #f39252;
+}

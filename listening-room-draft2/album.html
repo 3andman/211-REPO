@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album</title>
+        <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/album.css">
+
+
+</head>
+
+<body>
+<main>
+<section class="album-page" aria-label="Turntable">
+    <!-- vinyl and sleeve layered over the turntable -->
+    <div class="record-reveal">
+        <img src="assets/vinyl1.png" class="record" alt="">
+        <!-- the sleeve becomes clickable after it slides out -->
+        <a href="album-info.html" class="sleeve" aria-label="Pull the sleeve back to see album details" inert>
+            <img src="assets/covers/cover1.jpeg" alt="">
+        </a>
+        <!-- this bubble appears after the vinyl lands -->
+        <button type="button" id="drop-needle" class="album-action" hidden>
+    Drop the needle
+</button>
+    </div>
+    
+<!-- first bubble that starts the reveal -->
+<button type="button" id="pull-sleeve" class="album-action">
+    Pull the sleeve
+</button>
+
+
+
+    <a href="quiz-3.html" class="back-button">Back to question 3</a>
+</section>
+</main>
+
+<script src="js/album.js"></script>
+</body>
+
+</html>

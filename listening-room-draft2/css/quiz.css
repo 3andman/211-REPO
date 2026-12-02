@@ -1,0 +1,75 @@
+/* record shelf background */
+.quiz-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px;
+
+    background-image: url("../assets/record-shelf.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* top question box */
+.quiz-box {
+    width: 100%;
+    max-width: 2000px;
+    text-align: center;
+}
+
+.quiz-box h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 18px 32px;
+
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 4px solid #3b241a;
+    border-radius: 40px;
+    box-shadow: 6px 6px 0 #3b241a;
+    font-size: 76px;
+}
+
+
+/* choice bubbles */
+.answers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin: 40px 0 30px;
+}
+
+/* size and shape of each answer bubble */
+.answers a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex: 1;
+    min-height: 240px;
+    box-sizing: border-box;
+    padding: 12px;
+
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 4px solid #3b241a;
+    border-radius: 50px;
+    aspect-ratio: 1/1;
+    box-shadow: 6px 6px 0 #e65c16;
+    
+max-width: 380px;
+    font-size: 60px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* highlight the answer on hover or keyboard focus */
+.answers a:hover,
+.answers a:focus-visible {
+    background-color: #f39252;
+}
