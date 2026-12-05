@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit bowl | Welcome to My Listening Room</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/kitchen.css">
+    <script src="js/kitchen.js" defer></script>
+    <script src="js/hover-sound.js" defer></script>
+</head>
+<body>
+    <main class="kitchen-page" aria-label="Fruit bowl" data-kitchen-view="fruit">
+        <div class="kitchen-interaction">
+            <h1 class="kitchen-view-title">It keeps the doctor away.</h1>
+            <div class="kitchen-scene">
+                <div class="kitchen-camera">
+                    <img class="kitchen-prop mug-prop" src="assets/kitchen-mug.png" alt="" draggable="false">
+                    <!-- grab this object and release it to drop it -->
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop apple-prop" aria-label="Move the apple" aria-describedby="drag-instructions">
+                        <img src="assets/kitchen-apple.png" alt="" draggable="false">
+                    </button>
+                </div>
+            </div>
+            <div class="kitchen-controls">
+                <p class="kitchen-status" id="drag-instructions">Drag the apple to move it.</p>
+                <a class="kitchen-bubble" href="kitchen.html#fruit">Back to the kitchen</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

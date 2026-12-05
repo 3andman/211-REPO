@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/welcome.css">
+    <title>Welcome to My Listening Room</title>
+    <script src="js/hover-sound.js" defer></script>
+</head>
+<body>
+
+    <main>
+
+        <!-- surveillance popup -->
+        <div class="popup-overlay" id="welcome-overlay">
+            <div class="popup">
+                <h1>Music Doesn't Need an Algorithm.</h1>
+
+                <p>
+                    Most music platforms track what you listen to,
+                    learn your habits, and use algorithms to decide
+                    what you hear next.
+                </p>
+
+                <p>
+                    Here, things work a little differently.
+                    No tracking, no endless scrolling, and no
+                    algorithm deciding your taste.
+                    Just good music, handpicked by a real person.
+                </p>
+
+                <button id="done-button">Done</button>
+            </div>
+        </div>
+
+        <!-- bubbles for the kitchen and listening room -->
+        <a href="kitchen.html" id="kitchen-prompt">Help yourself</a>
+        <a href="living-room.html" id="seat-prompt">Get cozy!</a>
+
+        <!-- title that fades in after the popup -->
+        <h1 id="welcome-title">Welcome to <br> My Listening Room</h1>
+
+    </main>
+
+    <script src="js/welcome.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* seated room background */
+.living-room {
+    min-height: 100vh;
+
+    background-image: url("../assets/seated.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    padding: 30px;
+}
+
+/* shared style for the lamp and turntable bubbles */
+.start-button,
+.lamp-button {
+    position: absolute;
+    translate: -60% -50%;
+
+    padding: 12px 24px;
+    background-color: #fff0ce;
+    border: 3px solid #3b241a;
+    border-radius: 25px;
+    box-shadow: 4px 5px 0 #e65c16;
+
+    color: #3b241a;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* small pointer */
+.start-button::after,
+.lamp-button::after {
+    content: "";
+    position: absolute;
+    bottom: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 17px solid #3b241a;
+}
+
+.start-button:hover,
+.lamp-button:hover {
+    background-color: #ffe0a3;
+    transform: scale(1.05);
+}
+
+/* turntable bubble */
+.start-button {
+    top: 43%;
+    left: 66.5%;
+}
+
+/* standing lamp bubble */
+.lamp-button {
+    top: 8%;
+    left: 87%;
+}
+
+/* standing lamp switched off */
+.living-room.lamp-off {
+    background-image: url("../assets/seated-lamp-off.png");
+}

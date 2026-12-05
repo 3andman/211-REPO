@@ -1,0 +1,285 @@
+/* kitchen background and the close-up camera */
+.kitchen-page {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 12px 0 86px;
+    background-color: #4a2818;
+}
+
+.kitchen-interaction {
+    width: min(100%, calc((100svh - 152px) * 1672 / 941));
+}
+
+.kitchen-scene {
+    position: relative;
+    aspect-ratio: 1672 / 941;
+    overflow: hidden;
+}
+
+.kitchen-camera {
+    position: absolute;
+    inset: 0;
+    background: url("../assets/kitchen.png") center / 100% 100% no-repeat;
+    transform-origin: top left;
+    transform: translate(var(--camera-x, 0%), var(--camera-y, 0%)) scale(var(--camera-scale, 1));
+    transition: transform 0.75s ease-in-out;
+}
+
+.kitchen-page [hidden] {
+    display: none;
+}
+
+.kitchen-bubble {
+    min-height: 36px;
+    padding: 8px 16px;
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 3px solid #3b241a;
+    border-radius: 25px;
+    box-shadow: 4px 4px 0 #e65c16;
+    font: bold clamp(0.82rem, 2vw, 1.35rem) Georgia, serif;
+    cursor: pointer;
+}
+
+.kitchen-bubble:hover,
+.kitchen-bubble:focus-visible {
+    background-color: #ffe0a3;
+}
+
+.kitchen-camera .kitchen-bubble {
+    position: absolute;
+    z-index: 2;
+    translate: -50% -100%;
+    white-space: nowrap;
+}
+
+.kitchen-camera .kitchen-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    border: 7px solid transparent;
+    border-top-color: #3b241a;
+}
+
+.coffee-bubble { left: 27%; top: 38%; }
+.fruit-bubble { left: 55%; top: 44%; }
+.fridge-bubble { left: 84%; top: 34%; }
+
+/* invisible click areas on the illustrated objects */
+.kitchen-hotspot {
+    position: absolute;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.kitchen-hotspot:focus-visible {
+    outline: 2px solid rgba(255, 240, 206, 0.85);
+    box-shadow: 0 0 0 1px #3b241a;
+}
+
+.fridge-use { left: 74.8%; top: 40.5%; width: 21%; height: 49%; }
+
+.kitchen-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 54px;
+    padding: 9px 16px 0;
+    color: #fff0ce;
+    text-align: center;
+    font: bold 1rem Georgia, serif;
+}
+
+.kitchen-status {
+    margin: 0;
+}
+
+/* show the matching illustration behind the open door */
+.fridge-interior {
+    position: absolute;
+    inset: 0;
+    background: url("../assets/kitchen-fridge-empty.png") center / 100% 100% no-repeat;
+    clip-path: inset(38.5% 3.8% 7.4% 73%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.fridge-open .fridge-interior {
+    opacity: 1;
+}
+
+/* the movable objects are separate from the kitchen background */
+.kitchen-prop {
+    position: absolute;
+    left: var(--item-x, var(--start-x));
+    top: var(--item-y, var(--start-y));
+    width: var(--item-width);
+    height: var(--item-height);
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.kitchen-drag {
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+}
+
+.kitchen-drag.is-grabbed { cursor: grabbing; }
+
+.kitchen-drag:focus-visible {
+    outline: 2px dashed #fff0ce;
+    outline-offset: 3px;
+}
+
+.kitchen-drag img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.mug-prop {
+    --start-x: 33.9%;
+    --start-y: 53.1%;
+    --item-width: 6.4%;
+    --item-height: 9.65%;
+}
+
+.apple-prop {
+    --start-x: 54.45%;
+    --start-y: 54.45%;
+    --item-width: 4.75%;
+    --item-height: 8.95%;
+}
+
+@media (max-width: 600px) {
+    .kitchen-camera .kitchen-bubble {
+        padding-inline: 8px;
+    }
+}
+
+@media (max-height: 475px) {
+    .kitchen-interaction {
+        width: min(100%, calc((100svh - 95px) * 1672 / 941));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kitchen-camera,
+    .fridge-interior {
+        transition-duration: 0s;
+    }
+
+}
+
+a.kitchen-bubble {
+    text-decoration: none;
+}
+
+.kitchen-hotspot:focus-visible {
+    z-index: 2;
+}
+
+/* keep the camera in the same spot when going between pages */
+.kitchen-page:not([data-kitchen-view]) .kitchen-interaction {
+    padding-bottom: 54px;
+}
+
+/* give the close-ups their own page frame */
+.kitchen-page[data-kitchen-view] {
+    --kitchen-accent: #e98c41;
+    --kitchen-wall: #482719;
+    padding: 14px 12px;
+    background-color: var(--kitchen-wall);
+}
+
+.kitchen-page[data-kitchen-view="fruit"] {
+    --kitchen-accent: #e88153;
+    --kitchen-wall: #50241d;
+}
+
+.kitchen-page[data-kitchen-view="fridge"] {
+    --kitchen-accent: #b6aa59;
+    --kitchen-wall: #3f3821;
+}
+
+[data-kitchen-view] .kitchen-interaction {
+    width: min(100%, 1240px, calc((100svh - 160px) * 1672 / 941));
+}
+
+.kitchen-view-title {
+    margin: 0 0 12px;
+    color: #fff0ce;
+    font: bold clamp(1.65rem, 4vw, 3.3rem)/1.05 Georgia, serif;
+    text-align: center;
+    text-shadow: 0 3px 0 #26140c;
+}
+
+[data-kitchen-view] .kitchen-scene {
+    border-radius: 14px;
+    outline: 3px solid var(--kitchen-accent);
+    box-shadow: 0 7px 0 #26140c;
+}
+
+[data-kitchen-view] .kitchen-controls {
+    padding-top: 15px;
+}
+
+@media (max-height: 475px) {
+    [data-kitchen-view] .kitchen-interaction {
+        width: min(100%, 740px);
+    }
+}
+
+/* play the fruit close-up once, then hold the camera in place */
+[data-kitchen-view="fruit"] .kitchen-scene {
+    overflow: clip;
+}
+
+[data-kitchen-view="fruit"] .kitchen-camera {
+    transform: translate(-166.45%, -148.9%) scale(3.9);
+    transition: none;
+    animation: fruit-close-up 0.75s ease-in-out;
+}
+
+@keyframes fruit-close-up {
+    from { transform: translate(0%, 0%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-kitchen-view="fruit"] .kitchen-camera {
+        animation: none;
+    }
+}
+
+.beer-prop {
+    --item-width: 2.05%;
+    --item-height: 9.55%;
+}
+
+.beer-prop.is-grabbed {
+    z-index: 3;
+}
+
+/* once open, only the door itself closes the fridge */
+.fridge-open .fridge-use {
+    left: 88.5%;
+    top: 40%;
+    width: 7.5%;
+    height: 51%;
+}

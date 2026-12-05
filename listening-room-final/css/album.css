@@ -1,0 +1,340 @@
+/* one overhead illustration continues behind both sections */
+:root {
+    --turntable-width: max(100vw, 177.8vh);
+    --turntable-height: calc(var(--turntable-width) * 689 / 1225);
+    --album-cover-size: calc(var(--turntable-width) * 0.465);
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+    :root {
+        --turntable-width: max(100vw, min(177.8vh, 180vw));
+    }
+}
+
+.album-room {
+    position: relative;
+    isolation: isolate;
+    background: #642711 url("../assets/turntable-room.png") center top / var(--turntable-width) auto no-repeat;
+}
+
+/* the same lamp shadow covers the illustration until the sleeve is pulled */
+.album-room::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: rgba(34, 17, 9, 0.718);
+    transition: opacity 1s ease 2s;
+    pointer-events: none;
+}
+
+.album-room:has(.record-reveal.revealed)::before {
+    opacity: 0;
+}
+
+.album-page {
+    position: relative;
+    height: var(--turntable-height);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+/* frame that keeps the artwork lined up with the turntable */
+.record-reveal {
+    position: relative;
+    width: var(--turntable-width);
+    flex: none;
+    aspect-ratio: 1225 / 689;
+}
+
+.record,
+.sleeve {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* starting size and center point of the vinyl */
+.record {
+    width: 58%;
+    translate: -49.5% -50.5%;
+    transform-origin: 49.5% 50.5%;
+    transition: width 0.8s ease-in, top 0.8s ease-in, left 0.8s ease-in;
+}
+
+.sleeve {
+    width: var(--album-cover-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    translate: -50% -50%;
+    transition: transform 3s ease;
+}
+
+.sleeve img {
+    display: block;
+    width: 100%;
+    outline: 3px solid #24140d;
+    outline-offset: -3px;
+}
+
+/* slide the whole sleeve off the left edge */
+.record-reveal.revealed .sleeve {
+    transform: translateX(calc(-50vw - 50% - 24px));
+}
+
+/* smaller vinyl lined up over the platter */
+.record-reveal.landed .record {
+    width: 35.5%;
+    top: 54.2%;
+    left: 48.3%;
+}
+
+/* spin the vinyl after the needle button is pressed */
+.record-reveal.has-spun .record {
+    animation: spin-record 1.8s linear infinite paused;
+}
+
+.record-reveal.playing .record {
+    animation-play-state: running;
+}
+
+@keyframes spin-record {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* cream bubbles for the album controls */
+.album-action {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    translate: -50% 0;
+
+    padding: 10px 20px;
+    background-color: #fff0ce;
+    color: #3b241a;
+    border: 3px solid #3b241a;
+    border-radius: 25px;
+    box-shadow: 4px 5px 0 #e65c16;
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.album-action::after {
+    content: "";
+    position: absolute;
+    bottom: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 17px solid #3b241a;
+}
+
+.album-action:hover:not(:disabled),
+.album-action:focus-visible {
+    background-color: #ffe0a3;
+    transform: scale(1.05);
+}
+
+/* keep the needle bubble just above the platter */
+#drop-needle {
+    top: 29%;
+    left: 48.3%;
+    translate: -50% -100%;
+    white-space: nowrap;
+}
+
+/* details below the turntable */
+.album-info-page {
+    min-height: 100vh;
+    padding: 32px 20px 110px;
+    background: linear-gradient(transparent, rgba(34, 17, 9, 0.53) 96px);
+}
+
+/* big white text below the cover */
+.album-info-details {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 40px clamp(8px, 4vw, 60px) 60px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    line-height: 1.4;
+    scroll-margin-top: 24px;
+}
+
+.album-info-details h2 {
+    margin: 1em 0 0.35em;
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1.05;
+}
+
+.album-info-details p,
+.album-info-details ul {
+    margin: 0 0 0.8em;
+}
+
+.album-info-link {
+    color: inherit;
+    font-weight: bold;
+}
+
+.album-page .album-details-jump {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(0.85rem, 1.35vw, 1.1rem);
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.album-details-jump span {
+    display: block;
+    font-size: 1.35em;
+    line-height: 1;
+}
+
+@media (max-width: 700px) {
+    .album-page .album-details-jump {
+        bottom: 82px;
+    }
+}
+
+/* thin cardboard faces become visible when the sleeve tilts */
+.sleeve-object {
+    --sleeve-thickness: clamp(9px, 1.8vw, 24px);
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+}
+
+/* a soft reflection glides across the printed cover */
+.sleeve-glare {
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    transform: translateZ(1px);
+    opacity: 0.27;
+    background: radial-gradient(
+        ellipse at var(--sleeve-glare-x, 33%) var(--sleeve-glare-y, 24%),
+        rgba(255, 243, 216, 0.68),
+        rgba(255, 232, 192, 0.24) 28%,
+        transparent 65%
+    );
+    transition: opacity 0.18s ease-out;
+}
+
+.record-reveal.revealed .sleeve-glare {
+    opacity: 0;
+}
+
+.sleeve-edges {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.sleeve-object::before,
+.sleeve-object::after,
+.sleeve-edges::before,
+.sleeve-edges::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+.sleeve-object::before,
+.sleeve-object::after {
+    left: 0;
+    width: 100%;
+    height: var(--sleeve-thickness);
+}
+
+.sleeve-object::before {
+    bottom: 100%;
+    transform: rotateX(90deg);
+    transform-origin: center bottom;
+    background: linear-gradient(#61492e, #a9885e);
+}
+
+.sleeve-object::after {
+    top: 100%;
+    transform: rotateX(-90deg);
+    transform-origin: center top;
+    background: linear-gradient(#c09d74, #58402c);
+}
+
+.sleeve-edges::before,
+.sleeve-edges::after {
+    top: 0;
+    width: var(--sleeve-thickness);
+    height: 100%;
+}
+
+.sleeve-edges::before {
+    right: 100%;
+    transform: rotateY(-90deg);
+    transform-origin: right center;
+    background: linear-gradient(90deg, #826141, #e0bf96);
+}
+
+.sleeve-edges::after {
+    left: 100%;
+    transform: rotateY(90deg);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #c6a278, #644830);
+}
+
+/* tilt only the artwork so the sleeve can still slide on its own */
+@media (prefers-reduced-motion: no-preference) and (any-hover: hover) and (any-pointer: fine) {
+    .sleeve-object {
+        transform: rotateX(var(--sleeve-tilt-x, 0deg))
+            rotateY(var(--sleeve-tilt-y, 0deg));
+        transition: transform 0.18s ease-out;
+    }
+
+    .record-reveal.revealed .sleeve-object {
+        transform: none;
+    }
+}
+
+/* only show a message if the clip is unavailable */
+.record-audio-status {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 4px #24140d;
+}
+
+@media (max-width: 700px) {
+    .record-audio-status {
+        bottom: 82px;
+    }
+}

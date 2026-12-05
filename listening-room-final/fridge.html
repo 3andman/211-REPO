@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fridge | Welcome to My Listening Room</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/kitchen.css">
+    <script src="js/kitchen.js" defer></script>
+    <script src="js/hover-sound.js" defer></script>
+</head>
+<body>
+    <main class="kitchen-page" aria-label="Fridge" data-kitchen-view="fridge">
+        <div class="kitchen-interaction">
+            <h1 class="kitchen-view-title">Fully stocked.</h1>
+            <div class="kitchen-scene">
+                <div class="kitchen-camera">
+                    <img class="kitchen-prop apple-prop" src="assets/kitchen-apple.png" alt="" draggable="false">
+                    <img class="kitchen-prop mug-prop" src="assets/kitchen-mug.png" alt="" draggable="false">
+                    <div class="fridge-interior" aria-hidden="true"></div>
+
+                    <!-- starting spots for the bottles on each shelf -->
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 78.0%; --start-y: 48.2%;" aria-label="Move beer bottle 1" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 81.1%; --start-y: 48.2%;" aria-label="Move beer bottle 2" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 84.2%; --start-y: 48.2%;" aria-label="Move beer bottle 3" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 78.0%; --start-y: 60.0%;" aria-label="Move beer bottle 4" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 81.1%; --start-y: 60.0%;" aria-label="Move beer bottle 5" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" tabindex="-1" class="kitchen-drag kitchen-prop beer-prop"
+                        style="--start-x: 84.2%; --start-y: 60.0%;" aria-label="Move beer bottle 6" hidden>
+                        <img src="assets/kitchen-beer.png" alt="" draggable="false">
+                    </button>
+                    <button type="button" class="kitchen-hotspot fridge-use" aria-pressed="false" aria-label="Fridge door"></button>
+                </div>
+            </div>
+            <div class="kitchen-controls">
+                <p class="kitchen-status" role="status">Click the fridge door to open it.</p>
+                <a class="kitchen-bubble" href="kitchen.html#fridge">Back to the kitchen</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
